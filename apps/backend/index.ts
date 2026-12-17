@@ -1,10 +1,10 @@
 import express from "express";
+import cors from "cors";
 import { InterviewRequestSchema } from "./types";
-import axios from "axios";
-import { resolveDocumentURI } from "typescript/unstable/proto";
-
+import {scrapeGithub} from "./scrapers/github.ts";
 const app = express();
 app.use(express.json());
+app.use(cors())
 app.post("/api/v1/interview/start", async (req, res) => {
   const{success,data}= InterviewRequestSchema.safeParse(req.body);
   if(!success){
@@ -15,14 +15,8 @@ app.post("/api/v1/interview/start", async (req, res) => {
   //url can be very malformed, probably use an slm
   const githubUrl = data.githubUrl.endsWith("/")?data.githubUrl.slice(0, -1):data.githubUrl;
   const githubUsername = githubUrl.split("/").pop();
-  const userRepoInform=await axios.get(`https://api.github.com/users/${githubUsername}/repos`);
-const filteredUserReposData=userRepoInform.data.map((x:any)=>({
-    description:x.description,
-    name:x.name,
-    fullName:x.full_name,
-    stars:x.stargazers_count,
-}))
-res.json({ github: filteredUserReposData })
+const githubData=await scrapeGithub(githubUsername!);
+res.json({github:githubData})
 }
 
 )
