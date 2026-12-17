@@ -5,15 +5,14 @@ import { toast } from "sonner";
 import axios from "axios";
 export function Form(){
     const [github,setGithub]=useState("");
-    const [linkedin,setLinkedin]=useState("");
     async function onSubmit(){
-        if(github==="" || linkedin===""){
+        if(github===""){
             toast("Enter valid Credentials",{ position: "top-center" })
             return;
         }
         await axios.post("${BACKEND_URL}/api/v1/interview/start",{
            github,
-     linkedin
+     
         })
     }
     return(
@@ -22,9 +21,6 @@ export function Form(){
               <h2 className="scroll-m-20 border-b pb-2 text-3xl font-semibold tracking-tight first:mt-0">
       AI Interviewer Kickstart
     </h2>
-              <div className="p-2">
- <Input placeholder="LinkedIn URL" onChange={(e) => setLinkedin(e.target.value)} />
-              </div>
               <div className="p-2">
         <Input placeholder="GitHub URL" onChange={(e) => setGithub(e.target.value)} />
         </div>
