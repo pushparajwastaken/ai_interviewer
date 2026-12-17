@@ -13,6 +13,9 @@
     "turbo": "^2.11.5",
     "typescript": "7.0.2"
   },
+  "overrides": {
+    "@prisma/management-api-sdk": "1.110.0"
+  },
   "engines": {
     "node": ">=24"
   },
